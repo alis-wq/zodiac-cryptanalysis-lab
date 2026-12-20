@@ -9,7 +9,10 @@ __pycache__/
 .venv/
 venv/
 
-# OS & editor artifacts
+# OS & editor artifacts & compiled binaries
 .DS_Store
 Thumbs.db
 *.tmp
+*.exe
+*.out
+*.o
