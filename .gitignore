@@ -9,6 +9,10 @@ __pycache__/
 .venv/
 venv/
 
+# Separate non-Zodiac cipher labs
+dorabella_lab/
+kryptos_k4/
+
 # OS & editor artifacts & compiled binaries
 .DS_Store
 Thumbs.db
