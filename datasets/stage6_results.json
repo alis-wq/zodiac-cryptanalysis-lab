@@ -1,0 +1,178 @@
+{
+  "tactic1_forced_z32": [
+    {
+      "label": "ALFRED E NEUMAN (1-err N:FM)",
+      "p13": "ALFREDENEUMAN",
+      "z32_trigram": "UAN",
+      "z32_skeleton": ".......UAN................L.R..."
+    },
+    {
+      "label": "OSSIE BENENSON (0-err homo)",
+      "p13": "OSSIEBENENSON",
+      "z32_trigram": "NON",
+      "z32_skeleton": ".......NON................S.I..."
+    },
+    {
+      "label": "ESTHER E REUTER (0-err homo)",
+      "p13": "ESTHEREREUTER",
+      "z32_trigram": "UER",
+      "z32_skeleton": ".......UER................S.H..."
+    },
+    {
+      "label": "LEEROY O LOWELL (0-err homo)",
+      "p13": "LEEROYOLOWELL",
+      "z32_trigram": "WLL",
+      "z32_skeleton": ".......WLL................E.R..."
+    },
+    {
+      "label": "LESTER E NELSON (1-err A:LO)",
+      "p13": "LESTERENELSON",
+      "z32_trigram": "LLN",
+      "z32_skeleton": ".......LLN................E.T..."
+    },
+    {
+      "label": "DEAD NONE BLADE (1-err 8:NNB)",
+      "p13": "DEADNONEBLADE",
+      "z32_trigram": "LDE",
+      "z32_skeleton": ".......LDE................E.D..."
+    }
+  ],
+  "tactic1_reverse_csp": [
+    {
+      "z32_label": "IN THREE AND THREE EIGHTHS RADIANS TEN",
+      "z32_plain": "INTHREEANDTHREEEIGHTHSRADIANSTEN",
+      "z32_errs": 0,
+      "forced_z13": "NA.S...D.A.ND"
+    },
+    {
+      "z32_label": "IN THREE AND THREE EIGHTHS RADIANS TWO",
+      "z32_plain": "INTHREEANDTHREEEIGHTHSRADIANSTWO",
+      "z32_errs": 1,
+      "forced_z13": "NA.S...D.A.ND"
+    },
+    {
+      "z32_label": "SET ZERO TO MAG NORTH FIVE RADIANS NOW",
+      "z32_plain": "SETZEROTOMAGNORTHFIVERADIANSNOWX",
+      "z32_errs": 3,
+      "forced_z13": "ON.N...M.T.OM"
+    },
+    {
+      "z32_label": "DIG AT FIVE RADIANS FOUR INCHES VALLEJO",
+      "z32_plain": "DIGATFIVERADIANSFOURINCHESVALLEJ",
+      "z32_errs": 3,
+      "forced_z13": "EV.L...R.V.ER"
+    },
+    {
+      "z32_label": "BOMB IS AT SIX RADIANS FOUR INCHES BASE",
+      "z32_plain": "BOMBISATSIXRADIANSFOURINCHESBASE",
+      "z32_errs": 3,
+      "forced_z13": "SE.B...I.T.SI"
+    },
+    {
+      "z32_label": "FIVE RADIANS AND THREE INCHES MARE ISLE",
+      "z32_plain": "FIVERADIANSANDTHREEINCHESMAREISL",
+      "z32_errs": 3,
+      "forced_z13": "AA.E...N.I.AN"
+    },
+    {
+      "z32_label": "MT DIABLO FIVE RADIANS FOUR INCHES BOMB",
+      "z32_plain": "MTDIABLOFIVERADIANSFOURINCHESBOM",
+      "z32_errs": 3,
+      "forced_z13": "FH.S...I.O.FI"
+    },
+    {
+      "z32_label": "SET MAG NORTH FIVE RADIANS THREE INCHES",
+      "z32_plain": "SETMAGNORTHFIVERADIANSTHREEINCHE",
+      "z32_errs": 2,
+      "forced_z13": "RE.N...T.O.RT"
+    },
+    {
+      "z32_label": "FOUR POINT FIVE RADIANS FIVE INCHES DIG",
+      "z32_plain": "FOURPOINTFIVERADIANSFIVEINCHESDI",
+      "z32_errs": 3,
+      "forced_z13": "TC.E...F.N.TF"
+    },
+    {
+      "z32_label": "SIX RADIANS FOUR INCHES TRAVIS AIR BASE",
+      "z32_plain": "SIXRADIANSFOURINCHESTRAVISAIRBAS",
+      "z32_errs": 2,
+      "forced_z13": "NA.R...S.A.NS"
+    }
+  ],
+  "tactic2_fsa": [
+    {
+      "lp": -21.28,
+      "mode": "cumulative_rotor",
+      "base": 8,
+      "d8": 12,
+      "word": "IMVESFSE"
+    },
+    {
+      "lp": -22.17,
+      "mode": "shift_next_only",
+      "base": 18,
+      "d8": 15,
+      "word": "SWFRTUSE"
+    },
+    {
+      "lp": -22.63,
+      "mode": "shift_next_only",
+      "base": 17,
+      "d8": 16,
+      "word": "RVERTURD"
+    },
+    {
+      "lp": -22.68,
+      "mode": "cumulative_rotor",
+      "base": 14,
+      "d8": 6,
+      "word": "OSBEMTGS"
+    },
+    {
+      "lp": -22.84,
+      "mode": "cumulative_rotor",
+      "base": 4,
+      "d8": 23,
+      "word": "EIRLKIVH"
+    },
+    {
+      "lp": -22.85,
+      "mode": "shift_next_only",
+      "base": 22,
+      "d8": 14,
+      "word": "WAJUWXWI"
+    }
+  ],
+  "tactic3_joint_mcmc": [
+    {
+      "score": -90.62,
+      "z13": "HEWASTSESTWHE",
+      "z32": "TTHIAMETHECAUMORSWASNOTTHTEPARET",
+      "shared": "A=H, E=E, M=E, [=T, z=A"
+    },
+    {
+      "score": -91.48,
+      "z13": "MTDANINONEDMO",
+      "z32": "ETAFRTHEMOVESTHECANSREBOMETHANIT",
+      "shared": "A=M, E=T, M=O, [=E, z=A"
+    },
+    {
+      "score": -92.07,
+      "z13": "ATELSESTSMEAT",
+      "z32": "THESANDMATERINGAMMOVEONGETTILLTH",
+      "shared": "A=A, E=T, M=T, [=M, z=L"
+    },
+    {
+      "score": -92.37,
+      "z13": "ILHEITISITHIS",
+      "z32": "ATERNITTISTODIAVEASNTHEMEALBECAT",
+      "shared": "A=I, E=L, M=S, [=T, z=E"
+    },
+    {
+      "score": -92.74,
+      "z13": "HATAIDIEITTHE",
+      "z32": "ETHINOWTHEFUGOOMEITORNISSEANAMET",
+      "shared": "A=H, E=A, M=E, [=T, z=A"
+    }
+  ]
+}

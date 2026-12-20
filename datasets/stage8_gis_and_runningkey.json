@@ -1,0 +1,177 @@
+{
+  "running_key": [
+    {
+      "book": "Z408 Plaintext",
+      "best_bg": 0.456,
+      "mode": "Variant (C+K)",
+      "offset": 325,
+      "decoded": "GLOUESPHATNOGATCEDO"
+    },
+    {
+      "book": "Z340 Plaintext",
+      "best_bg": 0.317,
+      "mode": "Variant (C+K)",
+      "offset": 93,
+      "decoded": "OWCTMTITOATIOOGKLHY"
+    },
+    {
+      "book": "June 26 1970 Letter",
+      "best_bg": 0.428,
+      "mode": "Beaufort (K-C)",
+      "offset": 261,
+      "decoded": "RRYABERANLIDNGYLPCO"
+    },
+    {
+      "book": "The Mikado (Little List)",
+      "best_bg": 0.394,
+      "mode": "Beaufort (K-C)",
+      "offset": 44,
+      "decoded": "CXATOXRANOZINLREKPK"
+    },
+    {
+      "book": "Most Dangerous Game",
+      "best_bg": 0.317,
+      "mode": "Variant (C+K)",
+      "offset": 46,
+      "decoded": "NIORATWTTAXDINGVCPE"
+    }
+  ],
+  "gis_cones": {
+    "cone_hits": [
+      {
+        "cat": "Military",
+        "name": "Port Chicago Naval Magazine",
+        "miles": 13.56,
+        "inches": 2.12,
+        "mag_rad": 5.508,
+        "nearest_rad": 5.5,
+        "ang_err_deg": 0.48,
+        "nearest_in": 2.0,
+        "in_err": 0.12,
+        "both_exact": true
+      },
+      {
+        "cat": "City",
+        "name": "Mt. Tamalpais Peak",
+        "miles": 37.31,
+        "inches": 5.83,
+        "mag_rad": 4.497,
+        "nearest_rad": 4.5,
+        "ang_err_deg": 0.17,
+        "nearest_in": 6.0,
+        "in_err": 0.17,
+        "both_exact": false
+      },
+      {
+        "cat": "School",
+        "name": "Diablo Valley College",
+        "miles": 10.46,
+        "inches": 1.63,
+        "mag_rad": 5.03,
+        "nearest_rad": 5.0,
+        "ang_err_deg": 1.74,
+        "nearest_in": 1.5,
+        "in_err": 0.13,
+        "both_exact": false
+      },
+      {
+        "cat": "City",
+        "name": "San Quentin State Prison",
+        "miles": 31.52,
+        "inches": 4.93,
+        "mag_rad": 4.546,
+        "nearest_rad": 4.5,
+        "ang_err_deg": 2.65,
+        "nearest_in": 5.0,
+        "in_err": 0.07,
+        "both_exact": false
+      },
+      {
+        "cat": "Military",
+        "name": "Travis Air Force Base (USAF)",
+        "miles": 26.34,
+        "inches": 4.12,
+        "mag_rad": 5.959,
+        "nearest_rad": 6.0,
+        "ang_err_deg": 2.34,
+        "nearest_in": 4.0,
+        "in_err": 0.12,
+        "both_exact": false
+      },
+      {
+        "cat": "Military",
+        "name": "Alameda Naval Air Station (USN)",
+        "miles": 22.48,
+        "inches": 3.51,
+        "mag_rad": 4.119,
+        "nearest_rad": 4.0,
+        "ang_err_deg": 6.83,
+        "nearest_in": 3.5,
+        "in_err": 0.01,
+        "both_exact": false
+      },
+      {
+        "cat": "School",
+        "name": "UC Berkeley",
+        "miles": 18.75,
+        "inches": 2.93,
+        "mag_rad": 4.383,
+        "nearest_rad": 4.5,
+        "ang_err_deg": 6.73,
+        "nearest_in": 3.0,
+        "in_err": 0.07,
+        "both_exact": false
+      },
+      {
+        "cat": "Military",
+        "name": "Concord Naval Weapons Station",
+        "miles": 10.46,
+        "inches": 1.63,
+        "mag_rad": 5.388,
+        "nearest_rad": 5.5,
+        "ang_err_deg": 6.44,
+        "nearest_in": 1.5,
+        "in_err": 0.13,
+        "both_exact": false
+      },
+      {
+        "cat": "Crime",
+        "name": "Lake Herman Road (Benicia)",
+        "miles": 19.34,
+        "inches": 3.02,
+        "mag_rad": 5.282,
+        "nearest_rad": 5.5,
+        "ang_err_deg": 12.47,
+        "nearest_in": 3.0,
+        "in_err": 0.02,
+        "both_exact": false
+      },
+      {
+        "cat": "City",
+        "name": "Golden Gate Bridge",
+        "miles": 31.07,
+        "inches": 4.85,
+        "mag_rad": 4.281,
+        "nearest_rad": 4.5,
+        "ang_err_deg": 12.54,
+        "nearest_in": 5.0,
+        "in_err": 0.15,
+        "both_exact": false
+      },
+      {
+        "cat": "Crime",
+        "name": "Blue Rock Springs (Vallejo)",
+        "miles": 22.65,
+        "inches": 3.54,
+        "mag_rad": 5.257,
+        "nearest_rad": 5.5,
+        "ang_err_deg": 13.93,
+        "nearest_in": 3.5,
+        "in_err": 0.04,
+        "both_exact": false
+      }
+    ],
+    "double_lock_count": 1,
+    "mc_prob_pct": 5.64
+  }
+}

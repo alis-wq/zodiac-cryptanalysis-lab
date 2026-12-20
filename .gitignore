@@ -1,0 +1,15 @@
+# Raw Archive.org OCR text dumps (~40 MB) — re-downloadable via:
+#   python stage2_archive_harvester_and_matcher.py
+datasets/*_djvu.txt
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.tmp

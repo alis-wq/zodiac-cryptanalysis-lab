@@ -1,0 +1,352 @@
+{
+  "stats": {
+    "z13_pool": 585,
+    "z32_generated": 1833119,
+    "effective_joint_pairs": 4289498460,
+    "elapsed_sec": 5.1,
+    "exact_5of5_count": 0,
+    "partial_4of5_count": 4110,
+    "z32_straight_0err_count": 155
+  },
+  "top_joint": [
+    {
+      "score": -14.79,
+      "lock": "4/5 (diff:E)",
+      "route": "straight",
+      "z13_display": "AREA [8] I [8] D [8] READ",
+      "z13_plain": "AREAIDREAD",
+      "z13_kind": "TM11485-Phrase",
+      "z13_errs": 0,
+      "z32_display": "MOVE 6.0RADIAN 4.1INCHES FROMDIABLO",
+      "z32_plain": "MOVE6.0RADIAN4.1INCHESFROMDIABLO",
+      "z32_errs": 1,
+      "z32_uniq": 20,
+      "shared_key": {
+        "[": "R",
+        "A": "A",
+        "M": "D",
+        "E": "D",
+        "z": "A"
+      },
+      "geo_target": "Travis Air Force Base (USAF)",
+      "geo_rad": 5.959,
+      "geo_in": 4.12,
+      "lp13": -2.48,
+      "lp32": -2.24
+    },
+    {
+      "score": -15.52,
+      "lock": "4/5 (diff:E)",
+      "route": "straight",
+      "z13_display": "AREA [8] A [8] D [8] READ",
+      "z13_plain": "AREAADREAD",
+      "z13_kind": "TM11485-Phrase",
+      "z13_errs": 0,
+      "z32_display": "MOVE 6.0RADIANS AND 4INCH FROMDIABLO",
+      "z32_plain": "MOVE6.0RADIANSAND4INCHFROMDIABLO",
+      "z32_errs": 1,
+      "z32_uniq": 19,
+      "shared_key": {
+        "[": "R",
+        "A": "A",
+        "M": "D",
+        "E": "D",
+        "z": "A"
+      },
+      "geo_target": "Travis Air Force Base (USAF)",
+      "geo_rad": 5.959,
+      "geo_in": 4.12,
+      "lp13": -2.65,
+      "lp32": -2.19
+    },
+    {
+      "score": -15.74,
+      "lock": "4/5 (diff:E)",
+      "route": "straight",
+      "z13_display": "AREA [8] O [8] D [8] READ",
+      "z13_plain": "AREAODREAD",
+      "z13_kind": "TM11485-Phrase",
+      "z13_errs": 0,
+      "z32_display": "MOVE 6.0RADIANS DIG 4INCH FROMDIABLO",
+      "z32_plain": "MOVE6.0RADIANSDIG4INCHFROMDIABLO",
+      "z32_errs": 1,
+      "z32_uniq": 20,
+      "shared_key": {
+        "[": "R",
+        "A": "A",
+        "M": "D",
+        "E": "D",
+        "z": "A"
+      },
+      "geo_target": "Travis Air Force Base (USAF)",
+      "geo_rad": 5.959,
+      "geo_in": 4.12,
+      "lp13": -2.66,
+      "lp32": -2.3
+    },
+    {
+      "score": -15.95,
+      "lock": "4/5 (diff:E)",
+      "route": "straight",
+      "z13_display": "AREA [8] E [8] D [8] READ",
+      "z13_plain": "AREAEDREAD",
+      "z13_kind": "TM11485-Phrase",
+      "z13_errs": 0,
+      "z32_display": "MOVE 6.0RADIAN GO 4.1INCH FROMDIABLO",
+      "z32_plain": "MOVE6.0RADIANGO4.1INCHFROMDIABLO",
+      "z32_errs": 1,
+      "z32_uniq": 20,
+      "shared_key": {
+        "[": "R",
+        "A": "A",
+        "M": "D",
+        "E": "D",
+        "z": "A"
+      },
+      "geo_target": "Travis Air Force Base (USAF)",
+      "geo_rad": 5.959,
+      "geo_in": 4.12,
+      "lp13": -2.71,
+      "lp32": -2.31
+    },
+    {
+      "score": -17.47,
+      "lock": "4/5 (diff:A)",
+      "route": "17x2_vert",
+      "z13_display": "AREA [8] O [8] R [8] DEAR",
+      "z13_plain": "AREAORDEAR",
+      "z13_kind": "TM11485-Phrase",
+      "z13_errs": 0,
+      "z32_display": "THEBOMB 4.7IN AND FOURRADIAN DIGHERE",
+      "z32_plain": "THEBOMB4.7INANDFOURRADIANDIGHERE",
+      "z32_errs": 1,
+      "z32_uniq": 17,
+      "shared_key": {
+        "[": "D",
+        "A": "O",
+        "M": "R",
+        "E": "R",
+        "z": "A"
+      },
+      "geo_target": "Presidio Heights (Stine) / SF",
+      "geo_rad": 4.354,
+      "geo_in": 4.74,
+      "lp13": -2.42,
+      "lp32": -2.16
+    },
+    {
+      "score": -17.93,
+      "lock": "4/5 (diff:z)",
+      "route": "reversed",
+      "z13_display": "AREA [8] A [8] R [8] DEAR",
+      "z13_plain": "AREAARDEAR",
+      "z13_kind": "TM11485-Phrase",
+      "z13_errs": 0,
+      "z32_display": "IN FOURPOINT1INCHES AND 6RADIANS DIG",
+      "z32_plain": "INFOURPOINT1INCHESAND6RADIANSDIG",
+      "z32_errs": 1,
+      "z32_uniq": 17,
+      "shared_key": {
+        "[": "D",
+        "A": "A",
+        "M": "R",
+        "E": "R",
+        "z": "O"
+      },
+      "geo_target": "Travis Air Force Base (USAF)",
+      "geo_rad": 5.959,
+      "geo_in": 4.12,
+      "lp13": -2.43,
+      "lp32": -2.39
+    },
+    {
+      "score": -18.55,
+      "lock": "4/5 (diff:z)",
+      "route": "reversed",
+      "z13_display": "AREA [8] E [8] R [8] DEAR",
+      "z13_plain": "AREAERDEAR",
+      "z13_kind": "TM11485-Phrase",
+      "z13_errs": 0,
+      "z32_display": "IN FOURPOINT1INCHES AND 6RADIANS COP",
+      "z32_plain": "INFOURPOINT1INCHESAND6RADIANSCOP",
+      "z32_errs": 1,
+      "z32_uniq": 16,
+      "shared_key": {
+        "[": "D",
+        "A": "A",
+        "M": "R",
+        "E": "R",
+        "z": "O"
+      },
+      "geo_target": "Travis Air Force Base (USAF)",
+      "geo_rad": 5.959,
+      "geo_in": 4.12,
+      "lp13": -2.45,
+      "lp32": -2.46
+    },
+    {
+      "score": -19.54,
+      "lock": "4/5 (diff:z)",
+      "route": "reversed",
+      "z13_display": "AREA [8] I [8] R [8] DEAR",
+      "z13_plain": "AREAIRDEAR",
+      "z13_kind": "TM11485-Phrase",
+      "z13_errs": 0,
+      "z32_display": "AT FOURPOINT1INCHES AND 6RADIANS COP",
+      "z32_plain": "ATFOURPOINT1INCHESAND6RADIANSCOP",
+      "z32_errs": 1,
+      "z32_uniq": 16,
+      "shared_key": {
+        "[": "D",
+        "A": "A",
+        "M": "R",
+        "E": "R",
+        "z": "O"
+      },
+      "geo_target": "Travis Air Force Base (USAF)",
+      "geo_rad": 5.959,
+      "geo_in": 4.12,
+      "lp13": -2.68,
+      "lp32": -2.48
+    }
+  ],
+  "top_z32_0err": [
+    {
+      "score": -2.89,
+      "z32_display": "SET 4INCHES ALONG 5.96RADIANS POLICE",
+      "z32_plain": "SET4INCHESALONG5.96RADIANSPOLICE",
+      "z32_uniq": 19,
+      "geo_target": "Travis Air Force Base (USAF)",
+      "geo_rad": 5.959,
+      "geo_in": 4.12,
+      "shared_key": {
+        "[": "H",
+        "A": "E",
+        "M": "S",
+        "E": "P",
+        "z": "L"
+      },
+      "forced_z13": "EP.L...S.H.ES"
+    },
+    {
+      "score": -3.24,
+      "z32_display": "SET 5INCHES ALONG 4.35RADIANS POLICE",
+      "z32_plain": "SET5INCHESALONG4.35RADIANSPOLICE",
+      "z32_uniq": 18,
+      "geo_target": "Presidio Heights (Stine) / SF",
+      "geo_rad": 4.354,
+      "geo_in": 4.74,
+      "shared_key": {
+        "[": "H",
+        "A": "E",
+        "M": "S",
+        "E": "P",
+        "z": "L"
+      },
+      "forced_z13": "EP.L...S.H.ES"
+    },
+    {
+      "score": -3.39,
+      "z32_display": "SET 4INCHES ALONG 5.07RADIANS POLICE",
+      "z32_plain": "SET4INCHESALONG5.07RADIANSPOLICE",
+      "z32_uniq": 19,
+      "geo_target": "Mare Island USN / Vallejo",
+      "geo_rad": 5.072,
+      "geo_in": 3.83,
+      "shared_key": {
+        "[": "H",
+        "A": "E",
+        "M": "S",
+        "E": "P",
+        "z": "L"
+      },
+      "forced_z13": "EP.L...S.H.ES"
+    },
+    {
+      "score": -3.41,
+      "z32_display": "MOVE 4.1IN AND 6.0RADIANS FROMDIABLO",
+      "z32_plain": "MOVE4.1INAND6.0RADIANSFROMDIABLO",
+      "z32_uniq": 18,
+      "geo_target": "Travis Air Force Base (USAF)",
+      "geo_rad": 5.959,
+      "geo_in": 4.12,
+      "shared_key": {
+        "[": "I",
+        "A": "N",
+        "M": "A",
+        "E": "D",
+        "z": "A"
+      },
+      "forced_z13": "ND.A...A.I.NA"
+    },
+    {
+      "score": -3.69,
+      "z32_display": "IN 5.1RADIAN FOR THREEPOINT8INCH USN",
+      "z32_plain": "IN5.1RADIANFORTHREEPOINT8INCHUSN",
+      "z32_uniq": 18,
+      "geo_target": "Mare Island USN / Vallejo",
+      "geo_rad": 5.072,
+      "geo_in": 3.83,
+      "shared_key": {
+        "[": "D",
+        "A": "I",
+        "M": "A",
+        "E": "N",
+        "z": "H"
+      },
+      "forced_z13": "IN.H...A.D.IA"
+    },
+    {
+      "score": -4.07,
+      "z32_display": "MOVE 4.7IN AND 4.35RADIAN FROMDIABLO",
+      "z32_plain": "MOVE4.7INAND4.35RADIANFROMDIABLO",
+      "z32_uniq": 17,
+      "geo_target": "Presidio Heights (Stine) / SF",
+      "geo_rad": 4.354,
+      "geo_in": 4.74,
+      "shared_key": {
+        "[": "I",
+        "A": "N",
+        "M": "A",
+        "E": "D",
+        "z": "A"
+      },
+      "forced_z13": "ND.A...A.I.NA"
+    },
+    {
+      "score": -4.26,
+      "z32_display": "MOVE 3.0IN AND 5.3RADIANS FROMDIABLO",
+      "z32_plain": "MOVE3.0INAND5.3RADIANSFROMDIABLO",
+      "z32_uniq": 17,
+      "geo_target": "Lake Herman Rd / Benicia",
+      "geo_rad": 5.282,
+      "geo_in": 3.02,
+      "shared_key": {
+        "[": "I",
+        "A": "N",
+        "M": "A",
+        "E": "D",
+        "z": "A"
+      },
+      "forced_z13": "ND.A...A.I.NA"
+    },
+    {
+      "score": -4.41,
+      "z32_display": "MOVE 1.6IN AND 5.0RADIANS FROMDIABLO",
+      "z32_plain": "MOVE1.6INAND5.0RADIANSFROMDIABLO",
+      "z32_uniq": 18,
+      "geo_target": "Diablo Valley College / Concord",
+      "geo_rad": 5.03,
+      "geo_in": 1.63,
+      "shared_key": {
+        "[": "I",
+        "A": "N",
+        "M": "A",
+        "E": "D",
+        "z": "A"
+      },
+      "forced_z13": "ND.A...A.I.NA"
+    }
+  ],
+  "alfred_best": []
+}

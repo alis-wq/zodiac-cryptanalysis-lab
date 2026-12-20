@@ -1,0 +1,135 @@
+{
+  "zodiac_profile": {
+    "words": 1158,
+    "avg_wlen": 3.9101899827288427,
+    "avg_slen": 13.951807228915662,
+    "sttr_400": 0.51125,
+    "amp_per_1k": 6.044905008635579,
+    "plus_per_1k": 3.454231433506045,
+    "slash_dash_1k": 4.317789291882556,
+    "contr_per_1k": 5.181347150259067,
+    "q_ex_per_1k": 3.454231433506045
+  },
+  "rankings": [
+    {
+      "corpus": "Ctrl2: APA-Filk Zines",
+      "burrows_delta": 1.1928,
+      "cosine_delta": 0.1961,
+      "char3_cos": 0.8959,
+      "char4_cos": 0.8166,
+      "boot_burrows_pct": 99.0,
+      "boot_cosine_pct": 97.4,
+      "profile": {
+        "words": 28931,
+        "avg_wlen": 4.246033666309495,
+        "avg_slen": 16.560389238694906,
+        "sttr_400": 0.5971527777777778,
+        "amp_per_1k": 1.5554249766686254,
+        "plus_per_1k": 0.13825999792610003,
+        "slash_dash_1k": 29.518509557222355,
+        "contr_per_1k": 12.581659811275102,
+        "q_ex_per_1k": 8.814074867788877
+      }
+    },
+    {
+      "corpus": "Paul Doerr (Archive)",
+      "burrows_delta": 1.4715,
+      "cosine_delta": -0.0782,
+      "char3_cos": 0.8001,
+      "char4_cos": 0.6643,
+      "boot_burrows_pct": 1.0,
+      "boot_cosine_pct": 2.6,
+      "profile": {
+        "words": 1283,
+        "avg_wlen": 4.646921278254092,
+        "avg_slen": 11.87962962962963,
+        "sttr_400": 0.6183333333333333,
+        "amp_per_1k": 11.691348402182385,
+        "plus_per_1k": 1.558846453624318,
+        "slash_dash_1k": 36.632891660171474,
+        "contr_per_1k": 7.014809041309431,
+        "q_ex_per_1k": 9.35307872174591
+      }
+    },
+    {
+      "corpus": "Ctrl1: LivingFree Other",
+      "burrows_delta": 1.4304,
+      "cosine_delta": -0.1579,
+      "char3_cos": 0.8605,
+      "char4_cos": 0.767,
+      "boot_burrows_pct": 0.0,
+      "boot_cosine_pct": 0.0,
+      "profile": {
+        "words": 8207,
+        "avg_wlen": 4.460338735226027,
+        "avg_slen": 14.297909407665506,
+        "sttr_400": 0.616,
+        "amp_per_1k": 4.630193737053735,
+        "plus_per_1k": 0.24369440721335445,
+        "slash_dash_1k": 22.298038260021933,
+        "contr_per_1k": 16.083830876081397,
+        "q_ex_per_1k": 3.5335689045936394
+      }
+    },
+    {
+      "corpus": "Ctrl5: 1965 Radio Eng.",
+      "burrows_delta": 1.8116,
+      "cosine_delta": -0.2852,
+      "char3_cos": 0.7632,
+      "char4_cos": 0.6581,
+      "boot_burrows_pct": 0.0,
+      "boot_cosine_pct": 0.0,
+      "profile": {
+        "words": 3664,
+        "avg_wlen": 4.853438864628821,
+        "avg_slen": 16.430493273542602,
+        "sttr_400": 0.5427777777777778,
+        "amp_per_1k": 1.0917030567685588,
+        "plus_per_1k": 0.0,
+        "slash_dash_1k": 13.100436681222707,
+        "contr_per_1k": 2.7292576419213974,
+        "q_ex_per_1k": 0.2729257641921397
+      }
+    },
+    {
+      "corpus": "Ctrl4: FBI FOIA Reports",
+      "burrows_delta": 1.7977,
+      "cosine_delta": -0.5089,
+      "char3_cos": 0.6614,
+      "char4_cos": 0.5146,
+      "boot_burrows_pct": 0.0,
+      "boot_cosine_pct": 0.0,
+      "profile": {
+        "words": 35360,
+        "avg_wlen": 4.040639140271494,
+        "avg_slen": 12.923976608187134,
+        "sttr_400": 0.6163920454545454,
+        "amp_per_1k": 7.296380090497737,
+        "plus_per_1k": 0.39592760180995473,
+        "slash_dash_1k": 92.61877828054298,
+        "contr_per_1k": 4.355203619909503,
+        "q_ex_per_1k": 20.44683257918552
+      }
+    },
+    {
+      "corpus": "Ctrl3: 1965-68 Fanzines",
+      "burrows_delta": 1.6202,
+      "cosine_delta": -0.5436,
+      "char3_cos": 0.7875,
+      "char4_cos": 0.6662,
+      "boot_burrows_pct": 0.0,
+      "boot_cosine_pct": 0.0,
+      "profile": {
+        "words": 6761,
+        "avg_wlen": 4.230143469900902,
+        "avg_slen": 16.611793611793612,
+        "sttr_400": 0.6084375,
+        "amp_per_1k": 1.3311640289897944,
+        "plus_per_1k": 0.7395355716609969,
+        "slash_dash_1k": 29.285608637775475,
+        "contr_per_1k": 5.324656115959177,
+        "q_ex_per_1k": 15.382339890548735
+      }
+    }
+  ]
+}

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zodiac Z32 & Z13 — Mt. Diablo Satellite GeoINT & Joint Cryptanalysis Workstation</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<style>
+  :root {
+    --bg: #090d13;
+    --panel: #0f1621;
+    --card: #141e2c;
+    --border: #1e2d42;
+    --text: #e2e8f0;
+    --muted: #8b9bb4;
+    --accent: #38bdf8;
+    --green: #10b981;
+    --red: #f43f5e;
+    --amber: #f59e0b;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; width: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  .app { display: flex; height: 100vh; width: 100vw; }
+  /* Sidebar */
+  .sidebar {
+    width: 440px;
+    min-width: 360px;
+    max-width: 480px;
+    height: 100vh;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+  }
+  .topbar {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0b111a;
+  }
+  .topbar h1 { font-size: 0.98rem; letter-spacing: 0.4px; color: #f8fafc; }
+  .topbar .sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+  .lang-btn {
+    background: #172233;
+    color: var(--accent);
+    border: 1px solid #2b405c;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lang-btn:hover { background: #1e2f47; }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--border);
+    background: #0c121b;
+  }
+  .tab {
+    padding: 9px 6px;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: 0.15s;
+  }
+  .tab:hover { color: #fff; }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); background: #121c2b; }
+  .tab-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 14px;
+  }
+  .pane { display: none; }
+  .pane.active { display: block; }
+  .sec-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--accent);
+    margin: 10px 0 6px 0;
+  }
+  .sec-title:first-child { margin-top: 0; }
+  input[type=text] {
+    width: 100%;
+    background: #080c12;
+    color: #fff;
+    border: 1px solid #2d3f58;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  input[type=text]:focus { outline: none; border-color: var(--accent); }
+  .cipher-grid {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: 2px;
+    margin: 6px 0;
+    font-family: 'Consolas', monospace;
+  }
+  .cipher-grid.z13 { grid-template-columns: repeat(13, 1fr); }
+  .cell {
+    background: #0a0f17;
+    border: 1px solid #1e2a3b;
+    border-radius: 4px;
+    text-align: center;
+    padding: 3px 1px;
+  }
+  .cell .p { font-size: 0.52rem; color: #64748b; }
+  .cell .s { font-size: 0.72rem; color: var(--amber); font-weight: 700; }
+  .cell .c { font-size: 0.78rem; color: #fff; font-weight: 700; }
+  .cell.rep-ok { border-color: var(--green); background: #0b241c; }
+  .cell.rep-err { border-color: var(--red); background: #2c1018; }
+  .cell.shared { border-color: var(--purple); background: #1b1430; }
+  .status-line { font-size: 0.74rem; color: var(--muted); margin: 5px 0; line-height: 1.4; }
+  .ok { color: var(--green); font-weight: 700; }
+  .bad { color: var(--red); font-weight: 700; }
+  .mono { font-family: 'Consolas', monospace; color: #bae6fd; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+  }
+  .kpi .k { font-size: 0.66rem; color: var(--muted); display: block; }
+  .kpi .v { font-size: 0.8rem; font-weight: 700; font-family: 'Consolas', monospace; color: #fff; }
+  .preset-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .preset-card:hover { border-color: var(--accent); background: #192638; }
+  .preset-card .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+  .preset-card .title { font-size: 0.78rem; font-weight: 700; color: #f8fafc; }
+  .pill { font-size: 0.64rem; padding: 2px 6px; border-radius: 99px; font-weight: 700; }
+  .pill.green { background: rgba(16,185,129,0.18); color: var(--green); border: 1px solid rgba(16,185,129,0.4); }
+  .pill.purple { background: rgba(167,139,250,0.18); color: var(--purple); border: 1px solid rgba(167,139,250,0.4); }
+  .pill.amber { background: rgba(245,158,11,0.18); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+  .preset-card .code { font-family: 'Consolas', monospace; font-size: 0.71rem; color: #93c5fd; word-break: break-all; }
+  .preset-card .meta { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+  .ctrl-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+  }
+  .ctrl-card label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+  .ctrl-card label span { color: #fff; font-weight: 700; font-family: monospace; }
+  input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .chk-row { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: var(--text); margin: 5px 0; cursor: pointer; }
+  .btn-row { display: flex; gap: 6px; margin-top: 6px; }
+  .btn {
+    flex: 1;
+    background: #172334;
+    color: #fff;
+    border: 1px solid #2b3f5c;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); background: #1e2f47; }
+  .btn.active { background: var(--accent); color: #05111e; border-color: var(--accent); }
+  /* Map Container */
+  .map-wrap { flex: 1; position: relative; height: 100vh; }
+  #map { height: 100%; width: 100%; background: #070b11; }
+  .map-hud {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    z-index: 900;
+    background: rgba(11, 17, 26, 0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 0.72rem;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .leaflet-popup-content-wrapper { background: #0f1621; color: #e2e8f0; border: 1px solid #2b3f5c; border-radius: 8px; }
+  .leaflet-popup-tip { background: #0f1621; }
+  @media (max-width: 900px) {
+    .app { flex-direction: column; }
+    .sidebar { width: 100%; max-width: 100%; height: 46vh; }
+    .map-wrap { height: 54vh; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- LEFT PROFESSIONAL FORENSIC SIDEBAR -->
+  <aside class="sidebar">
+    <div class="topbar">
+      <div>
+        <h1 data-i18n="appTitle">ZODIAC Z32 &amp; Z13 GeoINT</h1>
+        <div class="sub" data-i18n="appSub">Mt. Diablo Uydu Haritası • Phillips 66 (6.4 mil/inç) • 1970 Mag. N</div>
+      </div>
+      <button class="lang-btn" id="langBtn">EN</button>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="decoder" data-i18n="tabDecoder">Canlı Çözücü</div>
+      <div class="tab" data-tab="presets" data-i18n="tabPresets">Doğrulanmış Hedefler</div>
+      <div class="tab" data-tab="layers" data-i18n="tabLayers">Harita &amp; Koniler</div>
+    </div>
+
+    <div class="tab-body">
+      <!-- TAB 1: LIVE DECODER -->
+      <div class="pane active" id="pane-decoder">
+        <div class="sec-title" data-i18n="z32InputTitle">Z32 Aday Metni (32 Karakter — Yazdıkça Uydu Haritası Güncellenir)</div>
+        <input type="text" id="z32Input" maxlength="32" value="SET4INCHESALONG5.07RADIANSPOLICE">
+        <div class="status-line" id="z32Status"></div>
+
+        <div class="sec-title" data-i18n="z32GridTitle">Z32 Sembol Kilidi (Yeşil/Kırmızı: C, 9, O | Mor: Z13 Ortak)</div>
+        <div class="cipher-grid" id="z32Grid"></div>
+
+        <div class="sec-title" data-i18n="z13GridTitle">Ortak Tensor Kilidi → Z13 Yansıması (A, E, M, [, z)</div>
+        <div class="cipher-grid z13" id="z13Grid"></div>
+        <div class="status-line" id="z13Status"></div>
+
+        <div class="sec-title" data-i18n="liveTelemetry">Canlı Uydu Vektör Telemetrisi</div>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="k" data-i18n="kpiRad">Radyan / Gerçek Açı</span><span class="v" id="kpiRad">—</span></div>
+          <div class="kpi"><span class="k" data-i18n="kpiDist">Mesafe (İnç / Mil)</span><span class="v" id="kpiDist">—</span></div>
+          <div class="kpi"><span class="k" data-i18n="kpiGps">İniş GPS Koordinatı</span><span class="v" id="kpiGps">—</span></div>
+          <div class="kpi"><span class="k" data-i18n="kpiNear">En Yakın 1970 Hedefi</span><span class="v" id="kpiNear">—</span></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: VERIFIED PRESETS -->
+      <div class="pane" id="pane-presets">
+        <div class="sec-title" data-i18n="presetsTitle">4.29 Milyar Kombinasyon &amp; Jeo-Uzamsal Vuruşlar</div>
+        <div id="presetsList"></div>
+      </div>
+
+      <!-- TAB 3: GIS LAYERS & SLIDERS -->
+      <div class="pane" id="pane-layers">
+        <div class="sec-title" data-i18n="polarControls">Polar Vektör &amp; 1970 Kalibrasyon</div>
+        <div class="ctrl-card">
+          <label><span data-i18n="lblRad">Radyan (0 — 6.283)</span> <span id="radVal">5.072 rad</span></label>
+          <input type="range" id="radSlider" min="0" max="6.283" step="0.005" value="5.072">
+        </div>
+        <div class="ctrl-card">
+          <label><span data-i18n="lblInch">Phillips 66 İnç (× 6.40 mil)</span> <span id="inchVal">3.83" (24.5 mi)</span></label>
+          <input type="range" id="inchSlider" min="0.5" max="10.0" step="0.05" value="3.83">
+        </div>
+        <div class="ctrl-card">
+          <label><span data-i18n="lblDecl">1970 Manyetik Sapma (Doğu)</span> <span id="declVal">+17.0°</span></label>
+          <input type="range" id="declSlider" min="0" max="25" step="0.5" value="17.0">
+        </div>
+        <div class="ctrl-card">
+          <label><span data-i18n="lblCone">Kağıt Harita Kalem Hata Konisi</span> <span id="coneVal">±1.5°</span></label>
+          <input type="range" id="coneSlider" min="0.5" max="3.5" step="0.25" value="1.5">
+        </div>
+        <div class="btn-row">
+          <button class="btn active" id="cwBtn" data-i18n="btnCW">Saat Yönü (CW)</button>
+          <button class="btn" id="resetViewBtn" data-i18n="btnReset">Mt. Diablo’ya Odaklan</button>
+        </div>
+
+        <div class="sec-title" style="margin-top:14px;" data-i18n="overlayToggles">Harita Katman Filtreleri</div>
+        <div class="ctrl-card">
+          <label class="chk-row"><input type="checkbox" id="chkRings" checked> <span data-i18n="oRings">Phillips 66 İnç Halkaları (1"–8")</span></label>
+          <label class="chk-row"><input type="checkbox" id="chkCrosshair" checked> <span data-i18n="oCross">1970 Manyetik Kuzey Kadranı (0–3–6–9)</span></label>
+          <label class="chk-row"><input type="checkbox" id="chkCone" checked> <span data-i18n="oCone">El Çizimi Kalem Hata Konisi (±1.5°)</span></label>
+          <label class="chk-row"><input type="checkbox" id="chkCrime" checked> <span data-i18n="oCrime">Cinayet Noktaları (4 Kanonik)</span></label>
+          <label class="chk-row"><input type="checkbox" id="chkMil" checked> <span data-i18n="oMil">1970 Askerî Üsler (USN / USAF / Army)</span></label>
+          <label class="chk-row"><input type="checkbox" id="chkOther" checked> <span data-i18n="oOther">Okullar, Polis &amp; Nirengi Noktaları</span></label>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT FULL-HEIGHT SATELLITE LEAFLET GIS MAP -->
+  <main class="map-wrap">
+    <div id="map"></div>
+    <div class="map-hud">
+      <span><i class="dot" style="background:#f43f5e"></i><b data-i18n="legCrime">Cinayet</b></span>
+      <span><i class="dot" style="background:#f59e0b"></i><b data-i18n="legMil">Askerî Üs</b></span>
+      <span><i class="dot" style="background:#38bdf8"></i><b data-i18n="legSchool">Okul / Polis</b></span>
+      <span><i class="dot" style="background:#94a3b8"></i><b data-i18n="legCity">Nirengi</b></span>
+      <span><i class="dot" style="background:#10b981"></i><b data-i18n="legBeam">Canlı Vektör &amp; Hata Konisi</b></span>
+    </div>
+  </main>
+</div>
+
+<script>
+const Z32 = "C9J|#Ok[AMf8?ORTGX6FDVj%HCELzPW9";
+const Z13 = "AENz0K0M0[NAM";
+const SHARED = new Set(["A", "E", "M", "[", "z"]);
+const MT_DIABLO = [37.8816, -121.9142];
+const MILES_PER_INCH = 6.40;
+const METERS_PER_MILE = 1609.344;
+
+const I18N = {
+  tr: {
+    appTitle: "ZODIAC Z32 & Z13 GeoINT",
+    appSub: "Mt. Diablo Uydu Haritası • Phillips 66 (6.4 mil/inç) • 1970 Mag. N",
+    tabDecoder: "Canlı Çözücü",
+    tabPresets: "Doğrulanmış Hedefler",
+    tabLayers: "Harita & Koniler",
+    z32InputTitle: "Z32 Aday Metni (32 Karakter — Yazdıkça Uydu Haritası Güncellenir)",
+    z32GridTitle: "Z32 Sembol Kilidi (Yeşil/Kırmızı: C, 9, O | Mor: Z13 Ortak)",
+    z13GridTitle: "Ortak Tensor Kilidi → Z13 Yansıması (A, E, M, [, z)",
+    liveTelemetry: "Canlı Uydu Vektör Telemetrisi",
+    kpiRad: "Radyan / Gerçek Açı",
+    kpiDist: "Mesafe (İnç / Mil)",
+    kpiGps: "İniş GPS Koordinatı",
+    kpiNear: "En Yakın 1970 Hedefi",
+    presetsTitle: "4.29 Milyar Kombinasyon & Jeo-Uzamsal Vuruşlar",
+    polarControls: "Polar Vektör & 1970 Kalibrasyon",
+    lblRad: "Radyan (0 — 6.283)",
+    lblInch: "Phillips 66 İnç (× 6.40 mil)",
+    lblDecl: "1970 Manyetik Sapma (Doğu)",
+    lblCone: "Kağıt Harita Kalem Hata Konisi",
+    btnCW: "Saat Yönü (CW)",
+    btnCCW: "Saat Tersine (CCW)",
+    btnReset: "Mt. Diablo’ya Odaklan",
+    overlayToggles: "Harita Katman Filtreleri",
+    oRings: "Phillips 66 İnç Halkaları (1\"–8\")",
+    oCross: "1970 Manyetik Kuzey Kadranı (0–3–6–9)",
+    oCone: "El Çizimi Kalem Hata Konisi (±1.5°)",
+    oCrime: "Cinayet Noktaları (4 Kanonik)",
+    oMil: "1970 Askerî Üsler (USN / USAF / Army)",
+    oOther: "Okullar, Polis & Nirengi Noktaları",
+    legCrime: "Cinayet", legMil: "Askerî Üs", legSchool: "Okul / Polis", legCity: "Nirengi", legBeam: "Canlı Vektör & Hata Konisi",
+  },
+  en: {
+    appTitle: "ZODIAC Z32 & Z13 GeoINT",
+    appSub: "Mt. Diablo Satellite GIS • Phillips 66 (6.4 mi/in) • 1970 Mag. N",
+    tabDecoder: "Live Decoder",
+    tabPresets: "Verified Targets",
+    tabLayers: "Map & Cones",
+    z32InputTitle: "Z32 Candidate Text (32 Chars — Satellite Map Updates Live)",
+    z32GridTitle: "Z32 Repeat Anchors (Green/Red: C, 9, O | Purple: Shared w/ Z13)",
+    z13GridTitle: "Joint Tensor Lock → Z13 Propagation (A, E, M, [, z)",
+    liveTelemetry: "Live Satellite Vector Telemetry",
+    kpiRad: "Radians / True Bearing",
+    kpiDist: "Distance (Inches / Miles)",
+    kpiGps: "Landing GPS Coordinate",
+    kpiNear: "Nearest 1970 Target",
+    presetsTitle: "4.29 Billion Joint Pairs & Geospatial Hits",
+    polarControls: "Polar Vector & 1970 Calibration",
+    lblRad: "Radians (0 — 6.283)",
+    lblInch: "Phillips 66 Inches (× 6.40 mi)",
+    lblDecl: "1970 Magnetic Declination (East)",
+    lblCone: "Paper-Map Hand Pen Cone",
+    btnCW: "Clockwise (CW)",
+    btnCCW: "Counter-CW (CCW)",
+    btnReset: "Focus Mt. Diablo",
+    overlayToggles: "GIS Overlay Filters",
+    oRings: "Phillips 66 Inch Rings (1\"–8\")",
+    oCross: "1970 Mag. North Crosshair (0–3–6–9)",
+    oCone: "Hand-Drawn Pen Uncertainty Cone (±1.5°)",
+    oCrime: "Canonical Crime Scenes (4)",
+    oMil: "1970 Military Bases (USN / USAF / Army)",
+    oOther: "Schools, Police & Landmarks",
+    legCrime: "Crime Scene", legMil: "Military Base", legSchool: "School / Police", legCity: "Landmark", legBeam: "Live Beam & Pen Cone",
+  }
+};
+
+let lang = "tr";
+let clockwise = true;
+
+const LOCATIONS = [
+  { cat: "crime", name: "Presidio Heights (Paul Stine, Oct 1969)", lat: 37.7887, lon: -122.4567, note: "Washington & Cherry St, SF" },
+  { cat: "crime", name: "Blue Rock Springs (Jul 1969)", lat: 38.1257, lon: -122.1920, note: "Vallejo — 2nd canonical attack" },
+  { cat: "crime", name: "Lake Herman Road (Dec 1968)", lat: 38.0947, lon: -122.1444, note: "Benicia — 3.02 in (~3.0\" exact)" },
+  { cat: "crime", name: "Lake Berryessa (Sep 1969)", lat: 38.5638, lon: -122.2314, note: "Wing Walker military boot prints" },
+  { cat: "mil", name: "Mare Island Naval Shipyard (USN)", lat: 38.0977, lon: -122.2719, note: "5.072 rad (~5.0r) | 3.83\" | Paul Doerr workplace" },
+  { cat: "mil", name: "Travis Air Force Base (USAF)", lat: 38.2627, lon: -121.9275, note: "5.959 rad (~6.0r) | 4.12\" (~4.0\")" },
+  { cat: "mil", name: "Port Chicago Naval Magazine", lat: 38.0558, lon: -122.0289, note: "DOUBLE-LOCK! 5.508 rad (0.48° err) & 2.12\" (0.12\" err)" },
+  { cat: "mil", name: "Concord Naval Weapons Station", lat: 38.0066, lon: -122.0225, note: "5.388 rad | 1.63\" — directly NNW of Mt. Diablo" },
+  { cat: "mil", name: "Alameda Naval Air Station (USN)", lat: 37.7859, lon: -122.3080, note: "4.119 rad | 3.51\" (~3.5\" exact)" },
+  { cat: "mil", name: "Presidio of San Francisco (Army)", lat: 37.7989, lon: -122.4662, note: "Adjacent to Paul Stine crime scene" },
+  { cat: "mil", name: "Moffett Field NAS (USN)", lat: 37.4152, lon: -122.0499, note: "3.072 rad (~3.0r) | 5.17\"" },
+  { cat: "mil", name: "Benicia Arsenal", lat: 38.0525, lon: -122.1430, note: "Historic US Army ordnance depot" },
+  { cat: "school", name: "Diablo Valley College", lat: 37.9688, lon: -122.0711, note: "5.030 rad (~5.0r) | 1.63\"" },
+  { cat: "school", name: "UC Berkeley (Sather Tower)", lat: 37.8721, lon: -122.2578, note: "4.383 rad | 2.93\" (~3.0\")" },
+  { cat: "school", name: "SF Chronicle HQ (5th & Mission)", lat: 37.7815, lon: -122.4063, note: "Recipient of Z13 & Z32 letters" },
+  { cat: "school", name: "SF Park Police Station", lat: 37.7678, lon: -122.4552, note: "Feb 1970 bombing ('blue meannie' letter)" },
+  { cat: "school", name: "Vallejo High School", lat: 38.1118, lon: -122.2449, note: "Near Vallejo Zodiac cluster" },
+  { cat: "city", name: "San Quentin State Prison", lat: 37.9396, lon: -122.4878, note: "4.546 rad (~4.5r) | 4.93\" (~5.0\")" },
+  { cat: "city", name: "Mt. Tamalpais Peak", lat: 37.9235, lon: -122.5965, note: "4.497 rad (0.17° from 4.5r exact!)" },
+  { cat: "city", name: "Golden Gate Bridge", lat: 37.8199, lon: -122.4783, note: "4.281 rad | 4.85\"" },
+];
+
+const PRESETS = [
+  { title: "Mare Island Naval Shipyard (0-ERR)", tag: "0-ERR Z32", pill: "green", z32: "SET4INCHESALONG5.07RADIANSPOLICE", z13: "EP.L...S.H.ES", rad: 5.072, inch: 3.83, meta: "5.072 rad (~5.0r) • 3.83\" (24.5 mi) • USN Vallejo" },
+  { title: "Travis Air Force Base (0-ERR)", tag: "0-ERR Z32", pill: "green", z32: "SET4INCHESALONG5.96RADIANSPOLICE", z13: "EP.L...S.H.ES", rad: 5.959, inch: 4.12, meta: "5.959 rad (~6.0r) • 4.12\" (26.3 mi) • USAF Fairfield" },
+  { title: "Presidio Heights / Stine (0-ERR)", tag: "0-ERR Z32", pill: "green", z32: "SET5INCHESALONG4.35RADIANSPOLICE", z13: "EP.L...S.H.ES", rad: 4.354, inch: 4.74, meta: "4.354 rad • 4.74\" (30.3 mi) • San Francisco" },
+  { title: "Mare Island USN Alphanum (0-ERR)", tag: "0-ERR Z32", pill: "green", z32: "IN5.1RADIANFORTHREEPOINT8INCHUSN", z13: "IN.H...A.D.IA", rad: 5.072, inch: 3.83, meta: "Alfanümerik 18 benzersiz • 5.1 rad, 3.8 inç" },
+  { title: "Lake Herman Rd / Benicia (0-ERR)", tag: "0-ERR Z32", pill: "green", z32: "MOVE3.0INAND5.3RADIANSFROMDIABLO", z13: "ND.A...A.I.NA", rad: 5.282, inch: 3.02, meta: "5.282 rad • 3.02\" (19.3 mi) • 1. Cinayet" },
+  { title: "4/5 Ortak Kilit: RAD/READ → Travis", tag: "4/5 JOINT", pill: "purple", z32: "MOVE6.0RADIAN4.1INCHESFROMDIABLO", z13: "AREA8I8D8READ", rad: 5.959, inch: 4.12, meta: "[=R, A=A, M=D, z=A • Z32 'RAD' ↔ Z13 'READ'" },
+  { title: "Port Chicago Naval (DOUBLE-LOCK)", tag: "GIS ±1.5°", pill: "amber", z32: "FIVEPOINTFIVERADTWOINPORTCHICAGO", z13: "5.5r / 2.1\"", rad: 5.508, inch: 2.12, meta: "Stage 8B Tek Çift-Kilit: 0.48° açı, 0.12\" cetvel sapması" },
+  { title: "dstampher Akademik (3.375r, 10\")", tag: "BENCHMARK", pill: "amber", z32: "INTHREEANDTHREEEIGHTHSRADIANSTEN", z13: "NA.S...D.A.ND", rad: 3.375, inch: 10.0, meta: "3.375 rad, 64 mi → Pasifik Okyanusu (harita dışı)" },
+];
+
+const CAT_COLOR = { crime: "#f43f5e", mil: "#f59e0b", school: "#38bdf8", city: "#94a3b8" };
+
+function toRad(d) { return d * Math.PI / 180; }
+function toDeg(r) { return r * 180 / Math.PI; }
+
+function haversineAndBearing(lat1, lon1, lat2, lon2) {
+  const R = 3958.7613, p1 = toRad(lat1), p2 = toRad(lat2), dp = toRad(lat2 - lat1), dl = toRad(lon2 - lon1);
+  const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+  const dist = 2 * R * Math.asin(Math.sqrt(a));
+  const y = Math.sin(dl) * Math.cos(p2);
+  const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+  return { dist, brg: (toDeg(Math.atan2(y, x)) + 360) % 360 };
+}
+
+function destPoint(lat1, lon1, brgDeg, distMi) {
+  const R = 3958.7613, dr = distMi / R, b = toRad(brgDeg), p1 = toRad(lat1), l1 = toRad(lon1);
+  const p2 = Math.asin(Math.sin(p1) * Math.cos(dr) + Math.cos(p1) * Math.sin(dr) * Math.cos(b));
+  const l2 = l1 + Math.atan2(Math.sin(b) * Math.sin(dr) * Math.cos(p1), Math.cos(dr) - Math.sin(p1) * Math.sin(p2));
+  return [toDeg(p2), toDeg(l2)];
+}
+
+// Initialize Real Satellite Leaflet GIS Map
+const esriSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+  attribution: "Tiles &copy; Esri World Imagery", maxZoom: 18
+});
+const esriLabels = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png", {
+  attribution: "&copy; CARTO", maxZoom: 18, opacity: 0.85
+});
+const esriTopo = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+  attribution: "Tiles &copy; Esri Topo", maxZoom: 18
+});
+const cartoDark = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+  attribution: "&copy; CARTO Dark Matter", maxZoom: 18
+});
+const osmStreet = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap", maxZoom: 18
+});
+
+const map = L.map("map", { center: [37.95, -122.12], zoom: 10, layers: [esriSat, esriLabels], zoomControl: true });
+
+L.control.layers(
+  {
+    "🛰️ Uydu (Esri World Imagery)": esriSat,
+    "🏔️ Topografik (Esri Topo)": esriTopo,
+    "🌑 Koyu Radar (Carto Dark)": cartoDark,
+    "🗺️ Sokak (OpenStreetMap)": osmStreet,
+  },
+  { "🏷️ Şehir / Yol Etiketleri": esriLabels },
+  { position: "topright", collapsed: false }
+).addTo(map);
+
+// Overlay LayerGroups
+const grpRings = L.layerGroup().addTo(map);
+const grpCross = L.layerGroup().addTo(map);
+const grpBeam = L.layerGroup().addTo(map);
+const grpCrime = L.layerGroup().addTo(map);
+const grpMil = L.layerGroup().addTo(map);
+const grpOther = L.layerGroup().addTo(map);
+
+// Plot Mt. Diablo Center Marker
+L.circleMarker(MT_DIABLO, { radius: 7, color: "#f43f5e", fillColor: "#090d13", fillOpacity: 1, weight: 2.5 })
+  .bindTooltip("MT. DIABLO PEAK (0, 0)", { direction: "right" })
+  .bindPopup("<b>Mt. Diablo Summit (37.8816°N, 121.9142°W)</b><br>Zodiac June 26, 1970 Phillips 66 Origin<br>Scale: 1 inch = 6.40 miles")
+  .addTo(map);
+
+// Plot Phillips 66 Concentric Distance Rings (1" to 8")
+for (let i = 1; i <= 8; i++) {
+  L.circle(MT_DIABLO, {
+    radius: i * MILES_PER_INCH * METERS_PER_MILE,
+    color: "#38bdf8", weight: 1, opacity: 0.32, dashArray: "4,6", fill: false
+  }).addTo(grpRings);
+}
+
+// Plot Clean Hover/Click Bay Area Markers (ZERO static label clutter!)
+LOCATIONS.forEach(loc => {
+  const { dist, brg } = haversineAndBearing(MT_DIABLO[0], MT_DIABLO[1], loc.lat, loc.lon);
+  const inch = dist / MILES_PER_INCH;
+  const magRad = toRad((brg - 17.0 + 360) % 360);
+  const m = L.circleMarker([loc.lat, loc.lon], {
+    radius: loc.cat === "crime" ? 6.5 : 5.5,
+    color: "#090d13", weight: 1.5,
+    fillColor: CAT_COLOR[loc.cat], fillOpacity: 0.92
+  });
+  m.bindTooltip(`<b>${loc.name}</b> • ${magRad.toFixed(2)} rad, ${inch.toFixed(2)}"`, { direction: "top", offset: [0, -6] });
+  m.bindPopup(
+    `<b>${loc.name}</b><br>` +
+    `<span style="color:#94a3b8">${loc.note}</span><br>` +
+    `<b>Mesafe:</b> ${dist.toFixed(1)} mi (${inch.toFixed(2)}")<br>` +
+    `<b>1970 Mag. Radyan:</b> ${magRad.toFixed(3)} rad (${((brg - 17 + 360) % 360).toFixed(1)}°)`
+  );
+  if (loc.cat === "crime") m.addTo(grpCrime);
+  else if (loc.cat === "mil") m.addTo(grpMil);
+  else m.addTo(grpOther);
+});
+
+function updateMapVectors(flyToEnd = false) {
+  const rad = parseFloat(document.getElementById("radSlider").value);
+  const inch = parseFloat(document.getElementById("inchSlider").value);
+  const decl = parseFloat(document.getElementById("declSlider").value);
+  const coneDeg = parseFloat(document.getElementById("coneSlider").value);
+
+  document.getElementById("radVal").textContent = `${rad.toFixed(3)} rad`;
+  document.getElementById("inchVal").textContent = `${inch.toFixed(2)}" (${(inch * MILES_PER_INCH).toFixed(1)} mi)`;
+  document.getElementById("declVal").textContent = `+${decl.toFixed(1)}°`;
+  document.getElementById("coneVal").textContent = `±${coneDeg.toFixed(2)}°`;
+
+  // Rebuild 1970 Magnetic North Crosshair (0, 3, 6, 9)
+  grpCross.clearLayers();
+  [0, 90, 180, 270].forEach((off, idx) => {
+    const end = destPoint(MT_DIABLO[0], MT_DIABLO[1], (decl + off) % 360, 52);
+    L.polyline([MT_DIABLO, end], { color: idx === 0 ? "#38bdf8" : "#64748b", weight: idx === 0 ? 1.8 : 1.1, opacity: 0.65, dashArray: idx === 0 ? null : "5,6" }).addTo(grpCross);
+  });
+
+  // Rebuild Live Radar Beam + Hand-Drawn Pen Uncertainty Cone
+  grpBeam.clearLayers();
+  const trueBrg = clockwise ? (decl + toDeg(rad)) % 360 : (decl - toDeg(rad) + 720) % 360;
+  const distMi = inch * MILES_PER_INCH;
+  const endPt = destPoint(MT_DIABLO[0], MT_DIABLO[1], trueBrg, distMi);
+
+  if (document.getElementById("chkCone").checked) {
+    const pLeft = destPoint(MT_DIABLO[0], MT_DIABLO[1], (trueBrg - coneDeg + 360) % 360, distMi);
+    const pRight = destPoint(MT_DIABLO[0], MT_DIABLO[1], (trueBrg + coneDeg) % 360, distMi);
+    L.polygon([MT_DIABLO, pLeft, endPt, pRight], {
+      color: "#10b981", weight: 1, opacity: 0.55, fillColor: "#10b981", fillOpacity: 0.18
+    }).addTo(grpBeam);
+  }
+  L.polyline([MT_DIABLO, endPt], { color: "#10b981", weight: 2.8, opacity: 0.95 }).addTo(grpBeam);
+  L.circleMarker(endPt, { radius: 8, color: "#10b981", fillColor: "#10b981", fillOpacity: 0.35, weight: 2.5 })
+    .bindTooltip(`Vektör Hedefi: ${rad.toFixed(3)} rad, ${inch.toFixed(2)}"`)
+    .addTo(grpBeam);
+
+  // Nearest 1970 target calculation
+  let nearest = null, minD = 9999;
+  LOCATIONS.forEach(loc => {
+    const d = haversineAndBearing(endPt[0], endPt[1], loc.lat, loc.lon).dist;
+    if (d < minD) { minD = d; nearest = loc; }
+  });
+
+  document.getElementById("kpiRad").textContent = `${rad.toFixed(3)}r / ${trueBrg.toFixed(1)}°`;
+  document.getElementById("kpiDist").textContent = `${inch.toFixed(2)}" / ${distMi.toFixed(1)} mi`;
+  document.getElementById("kpiGps").textContent = `${endPt[0].toFixed(3)}°N, ${Math.abs(endPt[1]).toFixed(3)}°W`;
+  document.getElementById("kpiNear").textContent = `${nearest.name.split("(")[0].trim()} (${minD.toFixed(1)}m)`;
+
+  if (flyToEnd) {
+    map.fitBounds(L.latLngBounds([MT_DIABLO, endPt]).pad(0.28), { animate: true, duration: 0.7 });
+  }
+}
+
+function parseCoordsFromText(txt) {
+  const u = txt.toUpperCase();
+  let rad = null, inch = null;
+  const rNum = u.match(/(\d+(?:\.\d+)?)\s*RAD/);
+  if (rNum) rad = parseFloat(rNum[1]);
+  const iNum = u.match(/(\d+(?:\.\d+)?)\s*IN/);
+  if (iNum) inch = parseFloat(iNum[1]);
+  if (rad === null) {
+    if (u.includes("THREEANDTHREEEIGHTHS")) rad = 3.375;
+    else if (u.includes("FIVEPOINTFIVE")) rad = 5.508;
+    else if (u.includes("FOURPOINTFIVE")) rad = 4.546;
+    else if (u.includes("SIXRAD")) rad = 5.959;
+    else if (u.includes("FIVERAD")) rad = 5.072;
+  }
+  if (inch === null) {
+    if (u.endsWith("TEN")) inch = 10.0;
+    else if (u.includes("THREEPOINT8")) inch = 3.83;
+    else if (u.includes("FIVEIN")) inch = 5.0;
+    else if (u.includes("FOURIN")) inch = 4.0;
+    else if (u.includes("TWOIN") || u.endsWith("TWO")) inch = 2.0;
+  }
+  return { rad, inch };
+}
+
+function renderCiphers(overrideZ13 = null) {
+  const raw = document.getElementById("z32Input").value.toUpperCase().replace(/[^A-Z0-9.]/g, "");
+  const pad = raw.padEnd(32, ".").slice(0, 32);
+  const okC = pad[0] !== "." && pad[0] === pad[25];
+  const ok9 = pad[1] !== "." && pad[1] === pad[31];
+  const okO = pad[5] !== "." && pad[5] === pad[13];
+  const errs = (!okC ? 1 : 0) + (!ok9 ? 1 : 0) + (!okO ? 1 : 0);
+
+  document.getElementById("z32Status").innerHTML =
+    `<b>${raw.length}/32</b> | ` +
+    `<span class="${okC ? 'ok' : 'bad'}">C(1,26)=${pad[0]}/${pad[25]}</span> • ` +
+    `<span class="${ok9 ? 'ok' : 'bad'}">9(2,32)=${pad[1]}/${pad[31]}</span> • ` +
+    `<span class="${okO ? 'ok' : 'bad'}">O(6,14)=${pad[5]}/${pad[13]}</span> | ` +
+    `Hata: <b>${errs}/3</b>`;
+
+  const repIdx = { 0: okC, 25: okC, 1: ok9, 31: ok9, 5: okO, 13: okO };
+  let h32 = "";
+  for (let i = 0; i < 32; i++) {
+    const sym = Z32[i];
+    let cls = "cell";
+    if (i in repIdx) cls += repIdx[i] ? " rep-ok" : " rep-err";
+    else if (SHARED.has(sym)) cls += " shared";
+    h32 += `<div class="${cls}"><div class="p">${i+1}</div><div class="s">${sym}</div><div class="c">${pad[i]}</div></div>`;
+  }
+  document.getElementById("z32Grid").innerHTML = h32;
+
+  const map5 = { "[": pad[7], "A": pad[8], "M": pad[9], "E": pad[26], "z": pad[28] };
+  let h13 = "", forced = "";
+  for (let i = 0; i < 13; i++) {
+    const sym = Z13[i];
+    const ch = (overrideZ13 && overrideZ13[i]) ? overrideZ13[i] : (map5[sym] || "·");
+    forced += ch;
+    h13 += `<div class="cell ${SHARED.has(sym) ? 'shared' : ''}"><div class="p">${i+1}</div><div class="s">${sym}</div><div class="c">${ch}</div></div>`;
+  }
+  document.getElementById("z13Grid").innerHTML = h13;
+  document.getElementById("z13Status").innerHTML =
+    `Z13: <span class="mono" style="letter-spacing:1.5px">${forced}</span> (<span class="mono">[=${map5["["]}, A=${map5["A"]}, M=${map5["M"]}, E=${map5["E"]}, z=${map5["z"]}</span>)`;
+}
+
+// Build Verified Presets Cards
+const pList = document.getElementById("presetsList");
+PRESETS.forEach(p => {
+  const el = document.createElement("div");
+  el.className = "preset-card";
+  el.innerHTML = `<div class="top"><span class="title">${p.title}</span><span class="pill ${p.pill}">${p.tag}</span></div>
+    <div class="code">${p.z32}</div><div class="meta">${p.meta}</div>`;
+  el.addEventListener("click", () => {
+    document.getElementById("z32Input").value = p.z32;
+    document.getElementById("radSlider").value = p.rad;
+    document.getElementById("inchSlider").value = p.inch;
+    renderCiphers(p.z13.length === 13 ? p.z13 : null);
+    updateMapVectors(true);
+    // Switch back to Decoder tab so user sees both live grids + map telemetry
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".pane").forEach(pn => pn.classList.remove("active"));
+    document.querySelector('[data-tab="decoder"]').classList.add("active");
+    document.getElementById("pane-decoder").classList.add("active");
+  });
+  pList.appendChild(el);
+});
+
+// Tabs
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById("pane-" + tab.dataset.tab).classList.add("active");
+  });
+});
+
+// Language Toggle
+document.getElementById("langBtn").addEventListener("click", () => {
+  lang = lang === "tr" ? "en" : "tr";
+  document.getElementById("langBtn").textContent = lang === "tr" ? "EN" : "TR";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[lang][k]) el.textContent = I18N[lang][k];
+  });
+  document.getElementById("cwBtn").textContent = clockwise ? I18N[lang].btnCW : I18N[lang].btnCCW;
+});
+
+// Controls & Checkboxes
+document.getElementById("z32Input").addEventListener("input", () => {
+  renderCiphers();
+  const parsed = parseCoordsFromText(document.getElementById("z32Input").value);
+  if (parsed.rad !== null) document.getElementById("radSlider").value = parsed.rad;
+  if (parsed.inch !== null) document.getElementById("inchSlider").value = parsed.inch;
+  updateMapVectors(false);
+});
+["radSlider", "inchSlider", "declSlider", "coneSlider"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => updateMapVectors(false));
+});
+document.getElementById("cwBtn").addEventListener("click", e => {
+  clockwise = !clockwise;
+  e.target.textContent = clockwise ? I18N[lang].btnCW : I18N[lang].btnCCW;
+  e.target.classList.toggle("active", clockwise);
+  updateMapVectors(false);
+});
+document.getElementById("resetViewBtn").addEventListener("click", () => map.flyTo(MT_DIABLO, 10));
+
+const toggleMap = [
+  ["chkRings", grpRings], ["chkCrosshair", grpCross],
+  ["chkCrime", grpCrime], ["chkMil", grpMil], ["chkOther", grpOther],
+];
+toggleMap.forEach(([id, grp]) => {
+  document.getElementById(id).addEventListener("change", e => {
+    if (e.target.checked) grp.addTo(map); else map.removeLayer(grp);
+  });
+});
+document.getElementById("chkCone").addEventListener("change", () => updateMapVectors(false));
+
+renderCiphers();
+updateMapVectors(false);
+</script>
+</body>
+</html>
